@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Concepts</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f4f8;
+      color: #1a2332;
+      line-height: 1.6;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 16px 24px;
+    }
+
+    header h1 { font-size: 2rem; margin-bottom: 8px; }
+    header p { color: #5a6a7a; font-size: 1.05rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #475569;
+      transition: all 0.2s;
+    }
+
+    .tab:hover { background: #f8fafc; border-color: #3b82f6; color: #3b82f6; }
+    .tab.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+    .panel { display: none; }
+    .panel.visible { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .card h2 { font-size: 1.5rem; margin-bottom: 12px; color: #1e293b; }
+    .card h3 { font-size: 1.1rem; margin: 24px 0 10px; color: #334155; }
+    .card p { color: #475569; margin-bottom: 8px; }
+    .card ul { padding-left: 24px; color: #475569; }
+    .card li { margin-bottom: 6px; }
+
+    .stack { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; }
+
+    .layer {
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .you { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .provider { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+
+    .legend { display: flex; gap: 20px; margin-top: 8px; font-size: 0.85rem; color: #64748b; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .badge {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: #334155; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+
+    footer { text-align: center; padding: 24px 16px; color: #94a3b8; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Cloud Computing Concepts</h1>
+      <p>IaaS vs PaaS — Understanding Cloud Service Models</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" onclick="show('iaas')">IaaS</button>
+      <button class="tab" onclick="show('paas')">PaaS</button>
+      <button class="tab" onclick="show('compare')">Comparison</button>
+    </nav>
+
+    <main>
+      <div id="iaas" class="panel visible">
+        <div class="card">
+          <h2>Infrastructure as a Service (IaaS)</h2>
+          <p>IaaS provides virtualized computing resources over the internet. The cloud provider manages the physical hardware, networking, and storage, while the customer controls the operating system, middleware, runtime, data, and applications.</p>
+
+          <h3>Key Characteristics</h3>
+          <ul>
+            <li>On-demand provisioning of virtual machines, storage, and networks</li>
+            <li>Pay-as-you-go pricing based on resource consumption</li>
+            <li>Full control over the OS, middleware, and runtime environment</li>
+            <li>Scalable infrastructure without owning physical hardware</li>
+          </ul>
+
+          <h3>What You Manage</h3>
+          <div class="stack">
+            <div class="layer you">Applications</div>
+            <div class="layer you">Data</div>
+            <div class="layer you">Runtime</div>
+            <div class="layer you">Middleware</div>
+            <div class="layer you">OS</div>
+            <div class="layer provider">Virtualization</div>
+            <div class="layer provider">Servers</div>
+            <div class="layer provider">Storage</div>
+            <div class="layer provider">Networking</div>
+          </div>
+          <div class="legend">
+            <span><i class="you"></i> You manage</span>
+            <span><i class="provider"></i> Provider manages</span>
+          </div>
+
+          <h3>Examples</h3>
+          <div class="badges">
+            <span class="badge">AWS EC2</span>
+            <span class="badge">Azure Virtual Machines</span>
+            <span class="badge">Google Compute Engine</span>
+            <span class="badge">DigitalOcean Droplets</span>
+          </div>
+
+          <h3>Use Cases</h3>
+          <ul>
+            <li>Hosting websites with specific OS requirements</li>
+            <li>Development and testing environments</li>
+            <li>High-performance computing and big data analysis</li>
+            <li>Disaster recovery and backup solutions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="paas" class="panel">
+        <div class="card">
+          <h2>Platform as a Service (PaaS)</h2>
+          <p>PaaS provides a complete development and deployment environment in the cloud. The provider manages the infrastructure, OS, middleware, and runtime, letting developers focus solely on writing code and managing data.</p>
+
+          <h3>Key Characteristics</h3>
+          <ul>
+            <li>Built-in development tools, database management, and middleware</li>
+            <li>Automatic scaling and load balancing</li>
+            <li>Reduced complexity — no OS or server management required</li>
+            <li>Faster time to market for applications</li>
+          </ul>
+
+          <h3>What You Manage</h3>
+          <div class="stack">
+            <div class="layer you">Applications</div>
+            <div class="layer you">Data</div>
+            <div class="layer provider">Runtime</div>
+            <div class="layer provider">Middleware</div>
+            <div class="layer provider">OS</div>
+            <div class="layer provider">Virtualization</div>
+            <div class="layer provider">Servers</div>
+            <div class="layer provider">Storage</div>
+            <div class="layer provider">Networking</div>
+          </div>
+          <div class="legend">
+            <span><i class="you"></i> You manage</span>
+            <span><i class="provider"></i> Provider manages</span>
+          </div>
+
+          <h3>Examples</h3>
+          <div class="badges">
+            <span class="badge">Heroku</span>
+            <span class="badge">AWS Elastic Beanstalk</span>
+            <span class="badge">Google App Engine</span>
+            <span class="badge">Azure App Service</span>
+          </div>
+
+          <h3>Use Cases</h3>
+          <ul>
+            <li>Rapid application development and prototyping</li>
+            <li>API development and microservices</li>
+            <li>Collaborative development across distributed teams</li>
+            <li>IoT application backends</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="compare" class="panel">
+        <div class="card">
+          <h2>IaaS vs PaaS Comparison</h2>
+          <table>
+            <thead>
+              <tr><th>Aspect</th><th>IaaS</th><th>PaaS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Control Level</td><td>High — full OS access</td><td>Medium — app-level only</td></tr>
+              <tr><td>Management Effort</td><td>More — you patch, secure, scale</td><td>Less — provider handles infra</td></tr>
+              <tr><td>Flexibility</td><td>Maximum customization</td><td>Constrained to platform choices</td></tr>
+              <tr><td>Scaling</td><td>Manual or scripted</td><td>Often automatic</td></tr>
+              <tr><td>Cost Model</td><td>Pay for resources provisioned</td><td>Pay for platform usage</td></tr>
+              <tr><td>Best For</td><td>Custom environments, compliance</td><td>Fast development, standard stacks</td></tr>
+              <tr><td>Example</td><td>AWS EC2 + self-managed deploy</td><td>Heroku <code>git push</code> deploy</td></tr>
+            </tbody>
+          </table>
+
+          <h3>When to Choose IaaS</h3>
+          <ul>
+            <li>You need full control over the OS and software stack</li>
+            <li>Your application has specific compliance or security requirements</li>
+            <li>You have the team expertise to manage infrastructure</li>
+            <li>You need to run legacy applications with specific configurations</li>
+          </ul>
+
+          <h3>When to Choose PaaS</h3>
+          <ul>
+            <li>You want to focus on code, not infrastructure</li>
+            <li>Your team is small and cannot dedicate resources to ops</li>
+            <li>You need rapid prototyping and fast deployment cycles</li>
+            <li>Your application fits standard runtime environments</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Cloud Computing Concepts — DevOps &amp; Cloud Infrastructure</p>
+    </footer>
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('visible'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('visible');
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>
